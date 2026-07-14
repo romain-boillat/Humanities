@@ -1,0 +1,79 @@
+{
+  "name": "LearningUnit",
+  "description": "A playable or teachable step that wraps one or more knowledge nodes for a specific learning mode.",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Stable URL and import identifier for this unit."
+    },
+    "title": {
+      "type": "string",
+      "description": "Display title for the learning unit."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Compact description shown in trees, routes, and panels."
+    },
+    "node_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "KnowledgeNode IDs taught or referenced by this unit."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["skill_tree", "timeline", "graph", "quest", "reading"],
+      "description": "Primary experience mode for this unit."
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1,
+      "description": "Learning difficulty from 1 to 5."
+    },
+    "estimated_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 5,
+      "description": "Estimated time to complete this unit."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Question, challenge, or reading prompt shown to the learner."
+    },
+    "completion_rule": {
+      "type": "string",
+      "enum": ["read", "answer_prompt", "visit_nodes", "manual"],
+      "default": "read",
+      "description": "How completion should be interpreted by the app."
+    },
+    "prerequisite_unit_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "LearningUnit IDs that should be completed first."
+    },
+    "reward_label": {
+      "type": "string",
+      "description": "Small completion reward or unlock label."
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 0,
+      "description": "Ordering hint within a mode or quest."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "published", "archived"],
+      "default": "draft",
+      "description": "Editorial state of this unit."
+    }
+  },
+  "required": ["slug", "title", "summary", "mode"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": true,
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

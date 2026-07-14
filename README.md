@@ -19,6 +19,7 @@ The MVP uses fictional or placeholder content. Its purpose is to test the experi
 - GitHub repository: `romain-boillat/Humanities`
 - Base44 project: created and linked locally
 - Local Base44 CLI: installed as a dev dependency
+- Knowledge model: first local Base44 entity schemas defined
 - Frontend implementation: not scaffolded yet
 - Planning conversation: product and architecture documentation
 - Builder conversation: implementation from agreed documentation
@@ -43,6 +44,7 @@ The local Base44 app link is stored in `base44/.app.jsonc` and intentionally ign
 ## Planning Docs
 
 - [Product architecture](docs/product-architecture.md)
+- [Data model](docs/data-model.md)
 - [Base44/Git workflow](docs/base44-git-workflow.md)
 - [Plan](PLAN.md)
 - [Features](FEATURES.md)

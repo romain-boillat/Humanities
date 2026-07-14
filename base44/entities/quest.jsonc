@@ -1,0 +1,69 @@
+{
+  "name": "Quest",
+  "description": "A curated path through learning units and knowledge nodes.",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Stable URL and import identifier for this quest."
+    },
+    "title": {
+      "type": "string",
+      "description": "Display title for the quest."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Narrative description of the quest route."
+    },
+    "unit_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Ordered LearningUnit IDs included in this quest."
+    },
+    "entry_node_id": {
+      "type": "string",
+      "description": "KnowledgeNode ID that acts as the quest entry point."
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1,
+      "description": "Learning difficulty from 1 to 5."
+    },
+    "estimated_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 20,
+      "description": "Estimated time to complete the quest."
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["introductory", "analytical", "narrative", "challenge"],
+      "default": "introductory",
+      "description": "Editorial feel of the quest."
+    },
+    "cover_glyph": {
+      "type": "string",
+      "description": "Small glyph key used as the quest identity."
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 0,
+      "description": "Ordering hint for quest lists."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "published", "archived"],
+      "default": "draft",
+      "description": "Editorial state of this quest."
+    }
+  },
+  "required": ["slug", "title", "summary"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": true,
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

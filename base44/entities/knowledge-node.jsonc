@@ -1,0 +1,99 @@
+{
+  "name": "KnowledgeNode",
+  "description": "A reusable social-science object that can appear in the skill tree, timeline, graph, quests, and reading pages.",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Stable URL and import identifier for this node."
+    },
+    "title": {
+      "type": "string",
+      "description": "Display title for the node."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "discipline",
+        "concept",
+        "author",
+        "work",
+        "event",
+        "period",
+        "school",
+        "method",
+        "question"
+      ],
+      "description": "Kind of knowledge object represented by this node."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short narrative summary used in cards, map popovers, and search results."
+    },
+    "body": {
+      "type": "string",
+      "format": "richtext",
+      "description": "Long-form reading content for the concept or reference page."
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Optional start date for timeline placement."
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Optional end date for periods, lives, works, or events."
+    },
+    "discipline_tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Disciplines or thematic filters attached to this node."
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1,
+      "description": "Learning difficulty from 1 to 5."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "published", "archived"],
+      "default": "draft",
+      "description": "Editorial state of this node."
+    },
+    "visual_glyph": {
+      "type": "string",
+      "description": "Small glyph key used by the interface."
+    },
+    "accent_color": {
+      "type": "string",
+      "description": "Optional accent color token or hex value for visual grouping."
+    },
+    "skill_tier": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional vertical tier for skill-tree layout."
+    },
+    "map_x": {
+      "type": "number",
+      "description": "Optional x coordinate for graph or atlas-like layouts."
+    },
+    "map_y": {
+      "type": "number",
+      "description": "Optional y coordinate for graph or atlas-like layouts."
+    },
+    "timeline_lane": {
+      "type": "string",
+      "description": "Optional lane label for timeline grouping."
+    }
+  },
+  "required": ["slug", "title", "type", "summary"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": true,
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

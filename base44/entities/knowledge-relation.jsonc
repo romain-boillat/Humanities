@@ -1,0 +1,73 @@
+{
+  "name": "KnowledgeRelation",
+  "description": "A typed edge between two knowledge nodes, reused by graph, timeline, prerequisite, and quest experiences.",
+  "type": "object",
+  "properties": {
+    "source_node_id": {
+      "type": "string",
+      "description": "ID of the source KnowledgeNode."
+    },
+    "target_node_id": {
+      "type": "string",
+      "description": "ID of the target KnowledgeNode."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "influences",
+        "critiques",
+        "belongs_to",
+        "precedes",
+        "contemporary_with",
+        "prerequisite_for",
+        "illustrates",
+        "opposes",
+        "derived_from"
+      ],
+      "description": "Semantic relationship between the two nodes."
+    },
+    "label": {
+      "type": "string",
+      "description": "Short label shown on edges or relation chips."
+    },
+    "description": {
+      "type": "string",
+      "description": "Narrative explanation of why this relation matters."
+    },
+    "strength": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "description": "Relative weight of the relation from 0 to 1."
+    },
+    "directional": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the relation should be read as one-way."
+    },
+    "view_tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Views where this relation is especially relevant, such as skill_tree, timeline, graph, or quest."
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 0,
+      "description": "Optional ordering hint for curated displays."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "published", "archived"],
+      "default": "published",
+      "description": "Editorial state of this relation."
+    }
+  },
+  "required": ["source_node_id", "target_node_id", "type"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": true,
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

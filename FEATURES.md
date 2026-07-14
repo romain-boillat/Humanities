@@ -34,11 +34,11 @@
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Generic knowledge node entity | Planned | MVP-friendly base for authors, works, concepts, events, periods, schools, and disciplines. |
-| Typed relation entity | Planned | Powers graph, timeline links, prerequisites, influences, and oppositions. |
-| Learning unit entity | Planned | Small playable/teachable units connected to knowledge nodes. |
-| Quest/path entity | Planned | Ordered or curated experiences through learning units. |
+| Generic knowledge node entity | Done | `KnowledgeNode` schema defined in `base44/entities/knowledge-node.jsonc`. |
+| Typed relation entity | Done | `KnowledgeRelation` schema defined in `base44/entities/knowledge-relation.jsonc`. |
+| Learning unit entity | Done | `LearningUnit` schema defined in `base44/entities/learning-unit.jsonc`. |
+| Quest/path entity | Done | `Quest` schema defined in `base44/entities/quest.jsonc`. |
 | User progress entity | Later | Only needed once account-based progress matters. |
-| Type generation | Planned | Run after entity/function definitions. |
+| Type generation | Done | `base44:types` generated local SDK declarations. |
 | Auth and progress | Optional MVP | Do not block public access. |
 | Base44 deployment | Planned | Starts once the frontend exists and builds. |
