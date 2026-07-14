@@ -1,0 +1,14 @@
+{
+	"name": "humanities",
+	"private": true,
+	"packageManager": "pnpm@11.7.0",
+	"scripts": {
+		"base44:whoami": "base44 whoami",
+		"base44:types": "base44 types generate",
+		"base44:deploy": "base44 deploy -y",
+		"base44:site:deploy": "base44 site deploy -y"
+	},
+	"devDependencies": {
+		"base44": "^0.1.3"
+	}
+}
